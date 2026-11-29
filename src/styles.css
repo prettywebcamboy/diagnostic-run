@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Pirata+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Germania+One&display=swap');
 
 :root {
   --background: #ffffff;
@@ -8,7 +8,7 @@
   --border: rgba(0, 0, 0, 0.2);
   --soft: rgba(0, 0, 0, 0.045);
 
-  --gothic: 'Pirata One', serif;
+  --gothic: 'Germania One', serif;
   --medieval: 'Cinzel', serif;
 }
 
