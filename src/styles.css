@@ -1,24 +1,12 @@
 
-/* =========================
-   FONTS
-========================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=UnifrakturMaguntia&display=swap');
 
-/* =========================
-   ROOT
-========================= */
-
 :root {
-  font-family: 'Cinzel', serif;
-
-  color: #ffffff;
-  background: #000000;
-
-  --black: #000000;
-  --white: #ffffff;
-  --grey: #a5a5a5;
-  --dark-grey: #252525;
+  --background: #ffffff;
+  --foreground: #080808;
+  --muted: #777777;
+  --border: rgba(0, 0, 0, 0.2);
+  --soft: rgba(0, 0, 0, 0.045);
 
   --gothic: 'UnifrakturMaguntia', serif;
   --medieval: 'Cinzel', serif;
@@ -30,20 +18,16 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
   margin: 0;
-
   min-width: 320px;
   min-height: 100vh;
-
-  color: var(--white);
-  background: var(--black);
-
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--medieval);
-
-  overflow-x: hidden;
 }
 
 a {
@@ -51,85 +35,62 @@ a {
   text-decoration: none;
 }
 
-/* =========================
-   BACKGROUND
-========================= */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
 
 .app {
   position: relative;
-
   min-height: 100vh;
-
   overflow: hidden;
-
   background:
     radial-gradient(
       ellipse at 50% 35%,
-      #171717 0%,
-      #080808 42%,
-      #000000 100%
+      #ffffff 0%,
+      #f8f8f8 55%,
+      #eeeeee 100%
     );
 }
 
 .main-content {
   position: relative;
-  z-index: 1;
-
-  width: min(700px, calc(100% - 36px));
-
-  min-height: 100vh;
-
+  z-index: 2;
+  width: min(100% - 40px, 700px);
   margin: 0 auto;
-
-  padding: 0 20px;
-
   text-align: center;
 }
 
-/* =========================
-   SNOWFALL
-========================= */
+/* Snowfall */
 
 .snowfall {
   position: fixed;
   inset: 0;
-
-  width: 100%;
-  height: 100vh;
-
-  overflow: hidden;
-
-  pointer-events: none;
-
   z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .snow-particle {
   position: absolute;
-
-  top: -30px;
-
+  top: -35px;
   display: block;
-
-  color: #ffffff;
-
+  color: #000000;
   animation: snowfall linear infinite;
-
   will-change: transform;
 }
 
 .snowflake-svg {
   display: block;
-
   width: 100%;
   height: 100%;
-
-  filter: drop-shadow(0 0 3px rgba(255,255,255,0.5));
+  fill: none;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.12));
 }
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -30px, 0) rotate(0deg);
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
   }
 
   50% {
@@ -137,335 +98,185 @@ a {
   }
 
   100% {
-    transform: translate3d(
-      calc(var(--drift) * -1),
-      105vh,
-      0
-    ) rotate(360deg);
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
   }
 }
 
-/* =========================
-   HEADER
-========================= */
+/* Header */
 
 .header {
-  min-height: 105px;
-
   display: flex;
-
-  align-items: center;
   justify-content: center;
-
-  border-bottom: 1px solid rgba(255,255,255,0.18);
+  align-items: center;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .header-logo {
   font-family: var(--gothic);
-
   font-size: 48px;
-
-  color: #ffffff;
-
-  letter-spacing: 2px;
-
-  transition:
-    text-shadow 0.3s ease,
-    transform 0.3s ease;
+  line-height: 1;
+  color: var(--foreground);
+  transition: opacity 0.2s ease;
 }
 
 .header-logo:hover {
-  transform: scale(1.06);
-
-  text-shadow: 0 0 18px rgba(255,255,255,0.5);
+  opacity: 0.55;
 }
 
-.header-logo span {
-  color: #888888;
+.header-logo span,
+.hero h1 span {
+  color: var(--muted);
 }
 
-/* =========================
-   HERO
-========================= */
+/* Hero */
 
 .hero {
-  min-height: 480px;
-
+  min-height: 470px;
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
-  padding: 70px 10px;
-
-  text-align: center;
+  padding: 80px 0;
 }
 
 .hero h1 {
   margin: 0;
-
   font-family: var(--gothic);
-
-  font-size: clamp(105px, 20vw, 175px);
-
+  font-size: clamp(105px, 22vw, 175px);
   font-weight: 400;
-
   line-height: 1;
-
-  color: #ffffff;
-
-  text-shadow:
-    0 0 15px rgba(255,255,255,0.12),
-    0 0 45px rgba(255,255,255,0.08);
-}
-
-.hero h1 span {
-  color: #999999;
+  letter-spacing: -5px;
+  color: var(--foreground);
 }
 
 .hero-divider {
-  width: 55px;
+  width: 65px;
   height: 1px;
-
-  margin: 38px 0;
-
-  background: rgba(255,255,255,0.65);
+  margin: 30px 0;
+  background: var(--foreground);
+  opacity: 0.45;
 }
 
-/* =========================
-   SPOTIFY BUTTON
-========================= */
+/* Spotify */
 
 .spotify-button {
-  min-width: 245px;
-  min-height: 58px;
-
-  display: flex;
-
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  gap: 14px;
-
-  padding: 12px 28px;
-
-  color: #000000;
-
-  background: #ffffff;
-
-  border: 1px solid #ffffff;
-
+  gap: 11px;
+  min-height: 48px;
+  padding: 0 27px;
+  border: 1px solid var(--foreground);
   border-radius: 999px;
-
+  background: var(--foreground);
+  color: var(--background);
   font-family: var(--medieval);
-
-  font-size: 11px;
-
+  font-size: 12px;
   font-weight: 700;
-
-  letter-spacing: 1px;
-
-  box-shadow:
-    0 0 0 5px rgba(255,255,255,0.06),
-    0 0 25px rgba(255,255,255,0.08);
-
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   transition:
-    color 0.25s ease,
     background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .spotify-button:hover {
-  color: #ffffff;
-
-  background: #000000;
-
-  transform: translateY(-4px);
-
-  box-shadow:
-    0 0 0 5px rgba(255,255,255,0.1),
-    0 0 30px rgba(255,255,255,0.2);
+  background: transparent;
+  color: var(--foreground);
+  transform: translateY(-2px);
 }
 
-.spotify-button svg {
-  flex-shrink: 0;
+.spotify-icon {
+  width: 19px;
+  height: 19px;
 }
 
-/* =========================
-   SECTIONS
-========================= */
+/* Sections */
 
 .releases,
 .contact {
-  padding: 45px 0;
-
-  border-top: 1px solid rgba(255,255,255,0.18);
+  padding: 55px 0;
+  border-top: 1px solid var(--border);
 }
 
 .section-title {
-  margin: 0 0 30px;
-
-  color: #ffffff;
-
+  margin: 0 0 32px;
   font-family: var(--gothic);
-
-  font-size: 36px;
-
+  font-size: 42px;
   font-weight: 400;
-
-  text-align: center;
-
-  letter-spacing: 1px;
+  color: var(--foreground);
 }
 
-/* =========================
-   RELEASES
-========================= */
+/* Release links */
 
 .release-list {
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
-
   gap: 15px;
 }
 
-.release {
-  width: min(100%, 440px);
-
-  min-height: 95px;
-
+.release-link {
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 7px;
-
-  padding: 17px 25px;
-
-  color: #ffffff;
-
-  background: rgba(255,255,255,0.035);
-
-  border: 1px solid rgba(255,255,255,0.3);
-
+  width: min(100%, 440px);
+  min-height: 82px;
+  padding: 16px 25px;
+  border: 1px solid var(--border);
   border-radius: 100px;
-
+  background: var(--soft);
   transition:
     background 0.25s ease,
     color 0.25s ease,
     border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.25s ease;
 }
 
-.release:hover {
-  color: #000000;
-
-  background: #ffffff;
-
-  border-color: #ffffff;
-
-  transform: scale(1.025);
-
-  box-shadow: 0 0 25px rgba(255,255,255,0.13);
+.release-link:hover {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+  transform: translateY(-2px);
 }
 
-.release-number {
-  color: #999999;
-
+.release-title {
   font-family: var(--medieval);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
 
+.release-subtitle {
+  font-family: var(--medieval);
   font-size: 9px;
-
   letter-spacing: 2px;
+  color: var(--muted);
 }
 
-.release-info {
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  gap: 4px;
+.release-link:hover .release-subtitle {
+  color: rgba(255, 255, 255, 0.65);
 }
 
-.release-info h3 {
-  margin: 0;
-
-  font-family: var(--medieval);
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  letter-spacing: 1px;
-}
-
-.release-info > span {
-  color: #999999;
-
-  font-family: var(--medieval);
-
-  font-size: 8px;
-
-  letter-spacing: 2px;
-}
-
-.release:hover .release-info > span,
-.release:hover .release-number {
-  color: #555555;
-}
-
-.release-arrow {
-  position: absolute;
-
-  opacity: 0;
-
-  pointer-events: none;
-}
-
-/* =========================
-   CONTACT
-========================= */
-
-.contact {
-  padding-bottom: 55px;
-}
+/* Contact */
 
 .email-link {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   max-width: 100%;
-
-  padding: 14px 27px;
-
-  color: #ffffff;
-
-  background: rgba(255,255,255,0.035);
-
-  border: 1px solid rgba(255,255,255,0.35);
-
-  border-radius: 999px;
-
+  padding: 15px 25px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--soft);
   font-family: var(--medieval);
-
-  font-size: clamp(11px, 2.8vw, 14px);
-
+  font-size: 11px;
+  letter-spacing: 1px;
   overflow-wrap: anywhere;
-
   transition:
     background 0.25s ease,
     color 0.25s ease,
@@ -473,67 +284,44 @@ a {
 }
 
 .email-link:hover {
-  color: #000000;
-
-  background: #ffffff;
-
-  transform: translateY(-3px);
+  background: var(--foreground);
+  color: var(--background);
+  transform: translateY(-2px);
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* Footer */
 
 .footer {
-  min-height: 90px;
-
   display: flex;
-
   align-items: center;
-  justify-content: center;
-
-  gap: 30px;
-
-  border-top: 1px solid rgba(255,255,255,0.18);
-
-  color: #888888;
-
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
   font-family: var(--medieval);
-
   font-size: 9px;
-
-  letter-spacing: 2px;
-
-  text-align: center;
+  letter-spacing: 1.5px;
 }
 
 .footer a {
-  color: #ffffff;
-
-  transition:
-    opacity 0.2s ease,
-    text-shadow 0.2s ease;
+  color: var(--foreground);
+  transition: opacity 0.2s ease;
 }
 
 .footer a:hover {
-  opacity: 0.7;
-
-  text-shadow: 0 0 10px #ffffff;
+  opacity: 0.5;
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* Mobile */
 
 @media (max-width: 600px) {
   .main-content {
-    width: calc(100% - 24px);
-
-    padding: 0 12px;
+    width: min(100% - 32px, 700px);
   }
 
   .header {
-    min-height: 85px;
+    padding: 20px 0;
   }
 
   .header-logo {
@@ -541,62 +329,41 @@ a {
   }
 
   .hero {
-    min-height: 420px;
-
-    padding: 55px 5px;
+    min-height: 390px;
+    padding: 65px 0;
   }
 
   .hero h1 {
-    font-size: clamp(100px, 25vw, 140px);
-  }
-
-  .spotify-button {
-    width: 100%;
-
-    max-width: 270px;
+    font-size: clamp(100px, 28vw, 145px);
   }
 
   .section-title {
-    font-size: 32px;
+    font-size: 36px;
   }
 
-  .release {
-    min-height: 90px;
-
-    padding: 15px 12px;
+  .releases,
+  .contact {
+    padding: 45px 0;
   }
 
-  .release-info h3 {
-    font-size: 12px;
-  }
-
-  .email-link {
-    padding: 13px 17px;
+  .release-link {
+    min-height: 75px;
   }
 
   .footer {
-    min-height: 80px;
-
-    gap: 20px;
-
     font-size: 8px;
   }
 }
 
-/* =========================
-   REDUCED MOTION
-========================= */
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-
     animation-duration: 0.01ms !important;
-
     animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
   }
 }
