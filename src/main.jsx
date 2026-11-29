@@ -10,17 +10,12 @@ import './styles.css';
 const artist = {
   name: 'toxi',
   email: 'alterating@proton.me',
-
   spotify:
     'https://open.spotify.com/artist/3WQMmEo6fDylX4cQOTsQVb?si=GWteyLylR4WAjB7Axqrn3Q&utm_source=copy-link'
 };
 
 /* =========================
-   LATEST RELEASES
-
-   Replace the titles and URLs
-   with your two latest Spotify
-   track links.
+   RELEASES
 ========================= */
 
 const releases = [
@@ -43,31 +38,29 @@ const releases = [
 ========================= */
 
 function Snowfall() {
-  const snowflakes = Array.from(
-    { length: 55 },
-    (_, i) => i
-  );
+  const particles = Array.from({ length: 65 }, (_, i) => i);
 
   return (
-    <div
-      className="snowfall"
-      aria-hidden="true"
-    >
-      {snowflakes.map((flake) => (
-        <span
-          className="snowflake"
-          key={flake}
-          style={{
-            left: `${(flake * 37) % 100}%`,
-            animationDuration: `${8 + (flake % 9)}s`,
-            animationDelay: `${-(flake % 15)}s`,
-            opacity: 0.3 + (flake % 6) * 0.1,
-            fontSize: `${4 + (flake % 5)}px`
-          }}
-        >
-          ❄
-        </span>
-      ))}
+    <div className="snowfall" aria-hidden="true">
+      {particles.map((particle) => {
+        const size = 2 + (particle % 5);
+
+        return (
+          <span
+            className="snow-particle"
+            key={particle}
+            style={{
+              left: `${(particle * 37) % 100}%`,
+              width: `${size}px`,
+              height: `${size}px`,
+              animationDuration: `${9 + (particle % 12)}s`,
+              animationDelay: `${-(particle % 18)}s`,
+              opacity: 0.35 + (particle % 6) * 0.1,
+              '--drift': `${(particle % 2 === 0 ? 1 : -1) * (10 + particle % 25)}px`
+            }}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -80,8 +73,8 @@ function SpotifyIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="21"
-      height="21"
+      width="20"
+      height="20"
       fill="currentColor"
       aria-hidden="true"
     >
@@ -91,20 +84,18 @@ function SpotifyIcon() {
 }
 
 /* =========================
-   RELEASE BUTTONS
+   RELEASES
 ========================= */
 
 function Releases() {
   return (
     <section className="releases">
-
       <div className="section-heading">
         <span>DISCOGRAPHY</span>
-        <span>SELECT A RELEASE</span>
+        <span>02 ENTRIES</span>
       </div>
 
       <div className="release-list">
-
         {releases.map((release) => (
           <a
             className="release"
@@ -113,147 +104,165 @@ function Releases() {
             rel="noopener noreferrer"
             key={release.number}
           >
-
             <span className="release-number">
               {release.number}
             </span>
 
             <div className="release-info">
-
-              <h2>
-                {release.title}
-              </h2>
-
-              <span>
-                {release.subtitle}
-              </span>
-
+              <h2>{release.title}</h2>
+              <span>{release.subtitle}</span>
             </div>
 
-            <span className="release-arrow">
-              ↗
+            <span className="release-link">
+              OPEN
             </span>
-
           </a>
         ))}
-
       </div>
-
     </section>
   );
 }
 
 /* =========================
-   MAIN ARTIST PAGE
+   ARTIST PAGE
 ========================= */
 
 function ArtistPage() {
   return (
     <div className="app">
-
       <Snowfall />
 
-      <header className="header">
+      <div className="page-wrapper">
 
-        <a
-          href="#top"
-          className="header-logo"
-        >
-          toxi<span>.</span>
-        </a>
+        {/* HEADER */}
 
-        <span className="header-label">
-          INDEPENDENT ARTIST
-        </span>
+        <header className="header">
+          <a href="#top" className="header-logo">
+            TOXI<span>.</span>
+          </a>
 
-      </header>
+          <div className="header-label">
+            OFFICIAL ARTIST PROFILE
+          </div>
+        </header>
 
-      <main id="top">
+        <main id="top">
 
-        {/* ARTIST HERO */}
+          {/* RETRO TICKER */}
 
-        <section className="hero">
-
-          <div className="artist-label">
-            <span className="status-dot" />
-            AVAILABLE ON SPOTIFY
+          <div className="ticker">
+            <div className="ticker-track">
+              <span>
+                WELCOME TO THE OFFICIAL TOXI PAGE
+                {'  *  '}
+                INDEPENDENT MUSIC
+                {'  *  '}
+                LISTEN ON SPOTIFY
+                {'  *  '}
+                WELCOME TO THE OFFICIAL TOXI PAGE
+                {'  *  '}
+                INDEPENDENT MUSIC
+                {'  *  '}
+              </span>
+            </div>
           </div>
 
-          <h1>
-            toxi<span>.</span>
-          </h1>
+          {/* ARTIST PROFILE */}
 
-          <p className="hero-description">
-            OFFICIAL ARTIST PAGE
-          </p>
+          <section className="hero">
 
-          <div className="hero-divider" />
+            <div className="profile-top">
+              <span>PROFILE</span>
+              <span>EST. 2026</span>
+            </div>
+
+            <div className="artist-label">
+              <span className="status-dot" />
+              INDEPENDENT ARTIST
+            </div>
+
+            <h1>
+              <span className="name-highlight">
+                toxi
+              </span>
+              <span className="name-period">.</span>
+            </h1>
+
+            <p className="hero-description">
+              OFFICIAL ARTIST PAGE
+            </p>
+
+            <div className="hero-divider" />
+
+            <a
+              className="spotify-button"
+              href={artist.spotify}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SpotifyIcon />
+
+              <span>LISTEN ON SPOTIFY</span>
+
+              <span className="button-arrow">OPEN</span>
+            </a>
+
+            <div className="profile-caption">
+              THANK YOU FOR VISITING
+            </div>
+
+          </section>
+
+          {/* RELEASES */}
+
+          <Releases />
+
+          {/* CONTACT */}
+
+          <section className="contact">
+
+            <div className="section-heading">
+              <span>CONTACT</span>
+              <span>GET IN TOUCH</span>
+            </div>
+
+            <a
+              href={`mailto:${artist.email}`}
+              className="email-link"
+            >
+              {artist.email}
+            </a>
+
+          </section>
+
+          {/* PROFILE FOOTER */}
+
+          <div className="profile-footer">
+            <span>END OF PROFILE</span>
+            <span>TOXI // 2026</span>
+          </div>
+
+        </main>
+
+        {/* FOOTER */}
+
+        <footer className="footer">
+          <span>TOXI © 2026</span>
 
           <a
-            className="spotify-button"
             href={artist.spotify}
             target="_blank"
             rel="noopener noreferrer"
           >
-
-            <SpotifyIcon />
-
-            <span>
-              LISTEN ON SPOTIFY
-            </span>
-
-            <span className="button-arrow">
-              ↗
-            </span>
-
+            SPOTIFY
           </a>
 
-        </section>
-
-        {/* LATEST RELEASES */}
-
-        <Releases />
-
-        {/* CONTACT */}
-
-        <section className="contact">
-
-          <div className="section-heading">
-            <span>CONTACT</span>
-            <span>GET IN TOUCH</span>
-          </div>
-
-          <a
-            href={`mailto:${artist.email}`}
-            className="email-link"
-          >
-            {artist.email}
-
-            <span>↗</span>
+          <a href={`mailto:${artist.email}`}>
+            EMAIL
           </a>
+        </footer>
 
-        </section>
-
-      </main>
-
-      {/* FOOTER */}
-
-      <footer className="footer">
-
-        <span>
-          toxi © 2026
-        </span>
-
-        <a
-          href={artist.spotify}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SPOTIFY ↗
-        </a>
-
-      </footer>
-
+      </div>
     </div>
   );
 }
@@ -262,9 +271,7 @@ function ArtistPage() {
    START APPLICATION
 ========================= */
 
-createRoot(
-  document.getElementById('root')
-).render(
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ArtistPage />
   </React.StrictMode>
