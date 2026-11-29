@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=UnifrakturMaguntia&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Pirata+One&display=swap');
 
 :root {
   --background: #ffffff;
@@ -8,7 +8,7 @@
   --border: rgba(0, 0, 0, 0.2);
   --soft: rgba(0, 0, 0, 0.045);
 
-  --gothic: 'UnifrakturMaguntia', serif;
+  --gothic: 'Pirata One', serif;
   --medieval: 'Cinzel', serif;
 }
 
@@ -146,7 +146,7 @@ a {
   font-size: clamp(105px, 22vw, 175px);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: -5px;
+  letter-spacing: 0;
   color: var(--foreground);
 }
 
