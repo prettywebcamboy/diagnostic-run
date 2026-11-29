@@ -14,12 +14,12 @@ const releases = [
   {
     title: 'LATEST RELEASE',
     subtitle: 'MOST RECENT',
-    url: '',
+    url: 'https://open.spotify.com/track/5Rpx3fq86W3REbHsgGyKQj?si=rxspi-51TLSUw9H6wPWwbQ&utm_source=copy-link',
   },
   {
     title: 'PREVIOUS RELEASE',
     subtitle: 'PREVIOUSLY RELEASED',
-    url: '',
+    url: 'https://open.spotify.com/track/03yjq1g5Mwh3HpiNWkUmdd?si=BhlLwHZDSMi-cUKX_k0xzg&utm_source=copy-link',
   },
 ];
 
